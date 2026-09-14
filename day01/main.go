@@ -19,7 +19,14 @@ var validGPU = map[string]bool{
 }
 
 func (m ModelDeployment) Summary() string {
-	return fmt.Sprintf("Model=%s Replicas=%d GPU=%s GPUsPerReplica=%d TotalGPUs=%d", m.Model, m.GPUCount, m.GPUType, m.Replicas, m.EstimatedGPUs())
+	return fmt.Sprintf(
+	"Model=%s Replicas=%d GPU=%s GPUsPerReplica=%d TotalGPUs=%d",
+	 m.Model,
+	 m.Replicas, 
+	 m.GPUType, 
+	 m.GPUCount, 
+	 m.EstimatedGPUs()
+	)
 }
 
 func (m ModelDeployment) Validate() error {
@@ -55,7 +62,7 @@ func main() {
 		Replicas: 3,
 	}
 
-	Mistraldeployment := ModelDeployment{
+	mistralDeployment := ModelDeployment{
 		Name:     "llama-prod",
 		Model:    "Mistral",
 		GPUType:  "L40",
@@ -63,26 +70,16 @@ func main() {
 		Replicas: 4,
 	}
 
-	var deployments = []ModelDeployment{deployment, Mistraldeployment}
+	var deployments = []ModelDeployment{deployment, mistralDeployment}
+ 
 
 	for _, d := range deployments {
+		if err != d.Validate(); err != nil {
+			fmt.Printf("invalid deployment %s: %v \n", d.Name, err)
+			continue
+		}
+
 		fmt.Println(d.Summary())
 	}
 
-	if err := deployment.Validate(); err != nil {
-		fmt.Println("invalid deployment:", err)
-		return
-	}
-
-	if err := Mistraldeployment.Validate(); err != nil {
-		fmt.Println("invalid deployment:", err)
-		return
-	}
-
-	fmt.Println(deployment.Summary())
-	fmt.Println(Mistraldeployment.Summary())
-
-	fmt.Printf("%s requires %d GPUs\n",
-		deployment.Name,
-		deployment.EstimatedGPUs())
 }
