@@ -20,12 +20,12 @@ var validGPU = map[string]bool{
 
 func (m ModelDeployment) Summary() string {
 	return fmt.Sprintf(
-	"Model=%s Replicas=%d GPU=%s GPUsPerReplica=%d TotalGPUs=%d",
-	 m.Model,
-	 m.Replicas, 
-	 m.GPUType, 
-	 m.GPUCount, 
-	 m.EstimatedGPUs(),
+		"Model=%s Replicas=%d GPU=%s GPUsPerReplica=%d TotalGPUs=%d",
+		m.Model,
+		m.Replicas,
+		m.GPUType,
+		m.GPUCount,
+		m.EstimatedGPUs(),
 	)
 }
 
@@ -71,7 +71,6 @@ func main() {
 	}
 
 	var deployments = []ModelDeployment{deployment, mistralDeployment}
- 
 
 	for _, d := range deployments {
 		if err := d.Validate(); err != nil {
