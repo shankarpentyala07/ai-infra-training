@@ -25,7 +25,7 @@ func (m ModelDeployment) Summary() string {
 	 m.Replicas, 
 	 m.GPUType, 
 	 m.GPUCount, 
-	 m.EstimatedGPUs()
+	 m.EstimatedGPUs(),
 	)
 }
 
@@ -74,7 +74,7 @@ func main() {
  
 
 	for _, d := range deployments {
-		if err != d.Validate(); err != nil {
+		if err := d.Validate(); err != nil {
 			fmt.Printf("invalid deployment %s: %v \n", d.Name, err)
 			continue
 		}
