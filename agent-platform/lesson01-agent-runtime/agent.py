@@ -70,6 +70,15 @@ def execute_tool(tool_name, arguments, allowed_tools):
         "result": result
     }
 
+def run_agent(tool_requests,allowed_tools,max_steps=5):
+        steps_count = 0
+        results = []
+        for tool in tool_requests:
+            steps_count += 1
+            if steps_count == max_steps:
+                return results
+            results.append(execute_tool(tool,"abc",allowed_tools))
+        return results
 
 print(execute_tool("get_gpu_utilization","node-01", allowed_tools))
 print(execute_tool("get_pod_status",{"pod_name":"llama-prod-01"}, allowed_tools))
