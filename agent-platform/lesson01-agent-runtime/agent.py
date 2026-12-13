@@ -1,11 +1,26 @@
 import inspect
 
-tool_request = {
+tool_requests = [
+    {
     "name": "get_inference_latency",
     "arguments": {
         "model_name": "llama-prod"
-    }
-}
+     }
+    },
+    {
+        "name": "get_pod_status",
+        "arguments": {
+            "model_name": "llama-prod-01"
+         }
+    },
+    {
+        "name": "get_gpu_utilization",
+        "arguments": {
+            "model_name": "node-01"
+         }
+    },
+
+]
 
 
 allowed_tools = {
@@ -71,19 +86,24 @@ def execute_tool(tool_name, arguments, allowed_tools):
     }
 
 def run_agent(tool_requests,allowed_tools,max_steps=5):
+        if max_steps <= 0:
+            return {
+
+            }
         steps_count = 0
         results = []
+        stop_reason = "completed"
         for tool in tool_requests:
             if steps_count == max_steps:
-                return results
+                stop_reason = "max_steps_reached"
+                break
             steps_count += 1
-            results.append(execute_tool(tool,"abc",allowed_tools))
-        return results
+            results.append(execute_tool(tool["name"],**tool["arguments"],allowed_tools=allowed_tools))
+        
+        return  {
+                "steps_executed": steps_count,
+                "stop_reason" : stop_reason,
+                 "results": results
+            }
 
-print(execute_tool("get_gpu_utilization","node-01", allowed_tools))
-print(execute_tool("get_pod_status",{"pod_name":"llama-prod-01"}, allowed_tools))
-print(execute_tool(
-    tool_request["name"],
-    tool_request["arguments"],
-    allowed_tools
-))
+run_agent(tool_requests,allowed_tools)
