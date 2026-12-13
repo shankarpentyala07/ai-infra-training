@@ -10,13 +10,13 @@ tool_requests = [
     {
         "name": "get_pod_status",
         "arguments": {
-            "model_name": "llama-prod-01"
+            "pod_name": "llama-prod-01"
          }
     },
     {
         "name": "get_gpu_utilization",
         "arguments": {
-            "model_name": "node-01"
+            "node_name": "node-01"
          }
     },
 
@@ -86,24 +86,26 @@ def execute_tool(tool_name, arguments, allowed_tools):
     }
 
 def run_agent(tool_requests,allowed_tools,max_steps=5):
-        if max_steps <= 0:
-            return {
+    if max_steps <= 0:
+        return {
+            "steps_executed": 0,
+            "stop_reason": "invalid_max_steps",
+            "results" : []
+        }
+    steps_count = 0
+    results = []
+    stop_reason = "completed"
+    for tool in tool_requests:
+        if steps_count == max_steps:
+            stop_reason = "max_steps_reached"
+            break
+        steps_count += 1
+        results.append(execute_tool(tool["name"],tool["arguments"],allowed_tools))
+    
+    return  {
+            "steps_executed": steps_count,
+            "stop_reason" : stop_reason,
+                "results": results
+        }
 
-            }
-        steps_count = 0
-        results = []
-        stop_reason = "completed"
-        for tool in tool_requests:
-            if steps_count == max_steps:
-                stop_reason = "max_steps_reached"
-                break
-            steps_count += 1
-            results.append(execute_tool(tool["name"],**tool["arguments"],allowed_tools=allowed_tools))
-        
-        return  {
-                "steps_executed": steps_count,
-                "stop_reason" : stop_reason,
-                 "results": results
-            }
-
-run_agent(tool_requests,allowed_tools)
+print(run_agent(tool_requests,allowed_tools))
