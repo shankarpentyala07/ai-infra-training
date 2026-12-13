@@ -74,9 +74,9 @@ def run_agent(tool_requests,allowed_tools,max_steps=5):
         steps_count = 0
         results = []
         for tool in tool_requests:
-            steps_count += 1
             if steps_count == max_steps:
                 return results
+            steps_count += 1
             results.append(execute_tool(tool,"abc",allowed_tools))
         return results
 
