@@ -105,7 +105,7 @@ def run_agent(tool_requests,allowed_tools,max_steps=5):
     return  {
             "steps_executed": steps_count,
             "stop_reason" : stop_reason,
-                "results": results
+            "results": results
         }
 
-print(run_agent(tool_requests,allowed_tools))
+print(run_agent(tool_requests,allowed_tools,2))
